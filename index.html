@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>APEX SAE — Formula Student</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="track"></canvas>
+
+    <header class="topbar">
+      <button id="menuBtn" class="menu-mark" aria-label="Abrir menu">≡</button>
+      <div class="brand"><div class="brand-mark">A</div><div><strong>APEX <b>SAE</b></strong><span>TEAM 24</span></div></div>
+      <div class="session"><span>PROVA</span><strong id="eventName">ENDURANCE</strong></div>
+      <div class="lapbox"><span>VOLTA</span><strong><b id="lap">2</b>/5</strong></div>
+      <div class="clock"><span>TEMPO</span><strong id="lapTime">01:42.876</strong></div>
+    </header>
+
+    <aside class="leaderboard panel">
+      <div class="panel-title"><span>CLASSIFICAÇÃO</span><b>POS</b></div><div id="positions"></div>
+    </aside>
+
+    <aside class="telemetry panel">
+      <div class="gear"><span id="gear">3</span><small>GEAR</small></div>
+      <div class="speed"><strong id="speed">68</strong><span>KM/H</span></div>
+      <div class="rpm"><div id="rpmFill"></div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="telemetry-row"><div><span>ÓLEO</span><b id="temp">84°</b></div><div><span>COMBUSTÍVEL</span><b id="fuel">92%</b></div></div>
+    </aside>
+
+    <aside class="trackmap"><canvas id="map"></canvas><span id="delta">— 0.214</span></aside>
+
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DIRIGIR</span><kbd>R</kbd><span>REINICIAR</span></div>
+
+    <div class="touch-controls">
+      <div class="steer-buttons"><button id="left" aria-label="Esquerda">‹</button><button id="right" aria-label="Direita">›</button></div>
+      <div class="pedal-buttons"><button id="brake" aria-label="Freio">FREIO</button><button id="throttle" aria-label="Acelerar">ACELERAR</button></div>
+    </div>
+
+    <section id="menu" class="menu hidden">
+      <div class="menu-card">
+        <div class="menu-head"><div><small>FORMULA STUDENT</small><h1>SELEÇÃO DE PROVA</h1></div><button id="closeMenu">×</button></div>
+        <div class="events">
+          <button class="event active" data-event="ENDURANCE"><b>01</b><div><strong>ENDURANCE</strong><span>22 km · 5 voltas · 1 piloto</span></div><i>›</i></button>
+          <button class="event" data-event="AUTOCROSS"><b>02</b><div><strong>AUTOCROSS</strong><span>Volta única · 1 km · contra o tempo</span></div><i>›</i></button>
+          <button class="event" data-event="SKIDPAD"><b>03</b><div><strong>SKIDPAD</strong><span>Teste de aderência · pista em oito</span></div><i>›</i></button>
+          <button class="event" data-event="EFFICIENCY"><b>04</b><div><strong>EFFICIENCY</strong><span>Consumo · resistência · consistência</span></div><i>›</i></button>
+        </div>
+        <button id="startRace" class="start-race">INICIAR CORRIDA <span>→</span></button>
+      </div>
+    </section>
+
+    <div id="countdown" class="countdown hidden"><span>3</span></div>
+    <div id="finish" class="finish hidden"><div class="finish-card"><small>PROVA CONCLUÍDA</small><h1>CHEGADA</h1><p id="finishTime">01:38.214</p><button id="restart">CORRER NOVAMENTE</button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
